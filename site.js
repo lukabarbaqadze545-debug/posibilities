@@ -1,5 +1,8 @@
 const copy = {
   ka: {
+    projects: 'პროექტები',
+    selected: 'რჩეული პროექტები',
+    total: 'პროექტი ჯამში',
     title: 'OMNIA — ლუკა ბარბაქაძე | ციფრული პროდუქტები',
     services: 'სერვისები',
     process: 'სამუშაო პროცესი',
@@ -64,7 +67,10 @@ const copy = {
     manual: 'მონიშნული მისამართი ხელით დააკოპირე',
   },
   en: {
-    title: 'OMNIA — Luka Barbaqadze | Digital products',
+    projects: 'Projects',
+    selected: 'Selected work',
+    total: 'projects in total',
+    title: 'OMNIA — Luka Barbakadze | Digital products',
     services: 'Services',
     process: 'Process',
     about: 'About me',
@@ -76,7 +82,7 @@ const copy = {
     available: 'Available for new projects',
     first: 'From idea',
     second: 'to product',
-    intro: 'I’m Luka Barbaqadze. I build websites and apps and design visual identities for brands.',
+    intro: 'I’m Luka Barbakadze. I build websites and apps and design visual identities for brands.',
     talk: 'Let’s talk about your project',
     offer: 'What I offer',
     how: 'How I work',
@@ -120,7 +126,7 @@ const copy = {
         'I test across devices, launch the product and show you how to manage it. I can continue to develop it after launch.',
       ],
     ],
-    name: 'Luka Barbaqadze',
+    name: 'Luka Barbakadze',
     bio: 'I work under the name OMNIA, bringing design, development and automation together. You work directly with me throughout the project. Together we decide what belongs in the first release and what can wait.',
     top: 'Back to top',
     copy: 'Copy email address',
@@ -128,6 +134,9 @@ const copy = {
     manual: 'Copy the selected address manually',
   },
   ru: {
+    projects: 'Проекты',
+    selected: 'Избранные проекты',
+    total: 'проектов всего',
     title: 'OMNIA — Лука Барбакадзе | Цифровые продукты',
     services: 'Услуги',
     process: 'Этапы работы',
@@ -241,6 +250,7 @@ function translate() {
   $('#copyEmail').title = t.copy;
   $('#notice').textContent = '';
   all('#languages button').forEach((b) => b.setAttribute('aria-pressed', b.lang === lang));
+  renderProjects(lang);
   const labels = t.areas
     .map(([title]) => `<span><svg><use href="#star"/></svg>${title}</span>`)
     .join('');
