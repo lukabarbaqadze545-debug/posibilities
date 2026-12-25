@@ -2071,3 +2071,288 @@ html:has(#project[open]) {
     font-size: 13px;
   }
 }
+
+/* Business checkup */
+#assessment {
+  display: grid;
+  grid-template-columns: 43% 52%;
+  justify-content: space-between;
+  align-items: start;
+}
+.check-intro {
+  padding-top: 16px;
+}
+.check-tag,
+.check-top,
+#check-back:not([hidden]),
+#check-plan label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.check-tag {
+  font-size: 15px;
+  font-weight: 580;
+}
+.check-tag svg {
+  width: 24px;
+  height: 24px;
+  color: var(--orange);
+  stroke-width: 3.5;
+}
+#assessment-title {
+  font-size: clamp(32px, 3.55vw, 60px);
+  margin: 26px 0 20px;
+  text-wrap: balance;
+}
+.check-intro p {
+  max-width: 40ch;
+  font-size: clamp(16px, 1.25vw, 20px);
+}
+.check-art {
+  display: block;
+  margin-top: 40px;
+  color: var(--orange);
+  width: min(68%, 312px);
+  height: auto;
+  stroke-width: 1.35;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .check-art use {
+    animation: rings 5s ease-in-out infinite alternate;
+  }
+  .check-art use + use {
+    animation-delay: -1s;
+  }
+  @keyframes rings {
+    to {
+      transform: translateX(22px);
+    }
+  }
+  #check-options:not([hidden]),
+  #check-plan:not([hidden]) {
+    animation: check-in 0.24s ease-out;
+  }
+  @keyframes check-in {
+    from {
+      opacity: 0.6;
+      transform: translateY(7px);
+    }
+  }
+}
+.check-card {
+  border-radius: 22px;
+  background: #191917;
+  color: var(--paper);
+  padding: clamp(24px, 3.1vw, 52px);
+  padding-top: clamp(15px, 2vw, 32px);
+}
+.check-top {
+  min-height: 44px;
+  justify-content: space-between;
+  font-size: 14px;
+}
+#check-count,
+#check-plan dt {
+  color: #ff8856;
+  font-weight: 620;
+}
+#check-back,
+#check-reset {
+  min-height: 44px;
+}
+.check-meter {
+  display: flex;
+  gap: 6px;
+  margin-top: 6px;
+}
+.check-meter i {
+  flex: 1;
+  height: 4px;
+  border-radius: 3px;
+  background: #444440;
+  transition: background 0.24s;
+}
+.check-meter .lit {
+  background: var(--orange);
+}
+#check-question {
+  font-size: clamp(22px, 2vw, 34px);
+  font-weight: 620;
+  line-height: 1.32;
+  letter-spacing: -0.03em;
+  margin: 28px 0 24px;
+  outline: none;
+}
+#check-options:not([hidden]) {
+  display: grid;
+  gap: 10px;
+}
+#check-options button {
+  display: flex;
+  align-items: center;
+  text-align: left;
+  line-height: 1.45;
+  min-height: 60px;
+  padding: 13px 18px;
+  background: #252523;
+  gap: 15px;
+  border-radius: 12px;
+  border: 1px solid #54544f;
+}
+#check-options button::before {
+  content: '';
+  flex: none;
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid #b5b5ad;
+  border-radius: 100%;
+}
+#check-options button::after {
+  content: '';
+  margin-left: auto;
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border: solid #cdcfc4;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+#check-options [aria-pressed='true']::before {
+  background: var(--orange);
+  box-shadow: inset 0 0 0 3px #252523;
+  border-color: #ff8856;
+}
+@media (hover: hover) {
+  #check-options button:hover {
+    border-color: #ff8856;
+    background: #33332e;
+  }
+  #check-reset:hover,
+  #check-back:hover {
+    color: #ff8856;
+  }
+}
+#assessment #check-note {
+  color: #bcbcb6;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 22px 0 0;
+  max-width: 50ch;
+}
+#check-plan dl {
+  margin: 0 0 15px;
+}
+#check-plan dt {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+#check-plan dd {
+  margin: 0 0 18px;
+  line-height: 1.62;
+  font-weight: 430;
+}
+#check-plan label {
+  min-height: 44px;
+  border-top: 1px solid #484844;
+  padding: 16px 0;
+  font-size: 14px;
+  cursor: pointer;
+}
+#check-share {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  flex: none;
+  accent-color: #ff8856;
+}
+#check-chat {
+  color: var(--ink);
+  background: var(--paper);
+  font-size: 15px;
+  min-height: 52px;
+  padding: 10px 18px;
+  gap: 10px;
+}
+#check-chat svg:last-child {
+  margin-left: auto;
+}
+#check-chat:hover {
+  background: #ffbd9f;
+}
+#check-reset {
+  display: block;
+  margin: 8px auto -10px;
+  font-size: 14px;
+}
+@media (max-width: 980px) {
+  #assessment {
+    grid-template-columns: 42% 55%;
+  }
+  #assessment-title {
+    font-size: 3.8vw;
+  }
+  .check-card {
+    font-size: 15px;
+  }
+}
+@media (max-width: 760px) {
+  #assessment {
+    grid-template-columns: 100%;
+    gap: 22px;
+    padding-top: 34px;
+  }
+  .check-intro {
+    padding: 0;
+  }
+  #assessment-title {
+    font-size: clamp(26px, 7.5vw, 38px);
+    margin: 14px 0 12px;
+  }
+  .check-intro p {
+    max-width: none;
+    line-height: 1.58;
+  }
+  .check-tag {
+    font-size: 14px;
+  }
+  .check-art {
+    display: none;
+  }
+  .check-card {
+    padding: 10px 20px 24px;
+    border-radius: 18px;
+  }
+  #check-question {
+    font-size: 21px;
+    margin: 20px 0 18px;
+  }
+  #check-options button {
+    min-height: 55px;
+    gap: 11px;
+    padding: 12px;
+  }
+  #assessment #check-note {
+    font-size: 13px;
+    margin-top: 16px;
+  }
+  #check-chat {
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+}
+@media (max-width: 390px) {
+  .links .more svg {
+    display: none;
+  }
+  .links .more {
+    font-size: clamp(12px, 3.7vw, 14px);
+  }
+  #check-chat {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .check-card {
+    padding-inline: 16px;
+  }
+}

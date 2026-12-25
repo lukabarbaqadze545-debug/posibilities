@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="style.css" />
     <script defer src="projects.js"></script>
     <script defer src="growth.js"></script>
+    <script defer src="assessment.js"></script>
     <script defer src="site.js"></script>
   </head>
   <body id="top">
@@ -48,6 +49,7 @@
         <a href="#services" data-t="services"></a>
         <a href="#partnership" data-t="partnership"></a>
         <a href="#growth" data-t="shortCalc"></a>
+        <a class="mobile-only" href="#assessment" data-check="link"></a>
         <a class="mobile-only" href="#process" data-t="process"></a>
         <a href="#about" data-t="about"></a>
         <a class="mobile-only" href="#contact" data-t="contact"></a>
@@ -89,8 +91,8 @@
               ><span class="wide-only" data-t="calculate"></span
               ><span class="mobile-only" data-t="shortCalc"></span><svg><use href="#arrow" /></svg
             ></a>
-            <a href="#projects" class="more"
-              ><span data-t="projects"></span><svg><use href="#down" /></svg
+            <a href="#assessment" class="more"
+              ><span data-check="link"></span><svg><use href="#down" /></svg
             ></a>
           </div>
         </div>
@@ -107,6 +109,54 @@
         </div>
       </section>
       <div class="strip" aria-hidden="true"><div id="track"></div></div>
+      <section class="wrap block" id="assessment" aria-labelledby="assessment-title">
+        <div class="check-intro">
+          <div class="check-tag">
+            <svg aria-hidden="true"><use href="#star" /></svg><span data-check="tag"></span>
+          </div>
+          <h2 id="assessment-title" data-check="title"></h2>
+          <p data-check="intro"></p>
+          <svg class="check-art" viewBox="0 0 300 120" aria-hidden="true">
+            <defs>
+              <g id="check-rings">
+                <circle cx="60" cy="60" r="53" />
+                <circle cx="72" cy="60" r="53" />
+                <circle cx="84" cy="60" r="53" />
+                <circle cx="96" cy="60" r="53" />
+                <circle cx="108" cy="60" r="53" />
+                <circle cx="120" cy="60" r="53" />
+              </g>
+            </defs>
+            <use href="#check-rings" />
+            <use href="#check-rings" x="72" />
+            <circle cx="240" cy="60" r="53" />
+            <path d="M210 60h60m-30-30v60" stroke="currentColor" />
+            <circle cx="240" cy="60" r="6" fill="currentColor" />
+          </svg>
+        </div>
+        <div class="check-card">
+          <div class="check-top">
+            <span id="check-count"></span>
+            <button id="check-back">
+              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20 12H4m7-7-7 7 7 7" /></svg
+              ><span data-check="back"></span>
+            </button>
+          </div>
+          <div class="check-meter" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+          <h3 id="check-question" tabindex="-1" aria-describedby="check-count"></h3>
+          <div id="check-options" role="group" aria-labelledby="check-question"></div>
+          <div id="check-plan" hidden>
+            <dl></dl>
+            <label><input type="checkbox" id="check-share" /><span data-check="share"></span></label>
+            <a id="check-chat" class="pill" target="_blank" rel="noopener noreferrer"
+              ><svg aria-hidden="true"><use href="#chat" /></svg><span data-check="chat"></span
+              ><svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+            <button id="check-reset" data-check="reset"></button>
+          </div>
+          <p id="check-note" data-check="note"></p>
+        </div>
+      </section>
       <section class="block wrap" id="growth" aria-labelledby="growth-title">
         <h2 id="growth-title" data-calc="heading"></h2>
         <p class="growth-intro" data-calc="intro"></p>

@@ -410,6 +410,7 @@ function translate() {
   updateFormats(t.formats);
   renderProjects(lang);
   growthCalculator.translate(lang);
+  businessCheck.translate(lang);
   const strategy = t.strategy;
   const inquiry = 'https://wa.me/995555903073?text=' + encodeURIComponent(strategy.message);
   const plan = `<span class="plan-summary">${strategy.plan}</span>
