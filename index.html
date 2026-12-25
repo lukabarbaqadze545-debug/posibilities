@@ -16,6 +16,14 @@
   </head>
   <body id="top">
     <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="chat" viewBox="0 0 24 24">
+        <path stroke-linejoin="round" d="M2 22l1.45-5.15a10 10 0 1 1 3.72 3.72Z" />
+        <path
+          fill="currentColor"
+          stroke="none"
+          d="M7 6.9C7.4 6.4 7.8 6.3 8.6 6.3c.4 0 .6.15.76.54l1.06 2.51c.2.49-.12.85-.94 1.76-.2.23-.14.44.04.73a8 8 0 0 0 3.88 3.32c.34.16.53.13.72-.11l1.2-1.46c.23-.3.46-.32.8-.18l2.46 1.16c.31.15.4.27.38.54-.05 1.97-1.74 3.02-3.53 2.8-3.32-.48-6.56-3.16-8.3-5.94C6 10.24 5.8 8.38 7 6.9Z"
+        />
+      </symbol>
       <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></symbol>
       <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v20M4 14l8 8 8-8" /></symbol>
       <symbol id="globe" viewBox="0 0 24 24">
@@ -54,16 +62,17 @@
         <a class="pill small" href="#contact"
           ><span data-t="contact"></span><svg><use href="#arrow" /></svg
         ></a>
-        <a class="call mobile-only" href="tel:+995555903073">
-          <svg aria-hidden="true" viewBox="0 0 24 24" stroke-linejoin="round">
-            <path
-              d="M6.5 2.5h-2A2 2 0 0 0 2.5 5C3.8 14.2 9.8 20.2 19 21.5a2 2 0 0 0 2.5-2v-3a2 2 0 0 0-1.7-2l-3.3-.8a2 2 0 0 0-2 .6L13 16A16 16 0 0 1 8 11l1.7-1.5a2 2 0 0 0 .6-2L9.5 4a2 2 0 0 0-2-1.5Z"
-            />
-          </svg>
+        <a
+          class="whatsapp mobile-only"
+          href="https://wa.me/995555903073"
+          aria-label="WhatsApp +995 555 90 30 73"
+        >
+          <svg aria-hidden="true"><use href="#chat" /></svg>
         </a>
         <button id="hamburger" aria-expanded="false" aria-controls="nav"></button>
       </div>
     </header>
+    <div class="updraft edges" aria-hidden="true"></div>
     <main>
       <section class="hero wrap">
         <div class="intro">
@@ -89,6 +98,7 @@
             <i></i><i></i><i></i>
           </div>
           <b></b><b></b><b></b><b></b>
+          <div class="updraft fragments"></div>
         </div>
       </section>
       <div class="strip" aria-hidden="true"><div id="track"></div></div>
@@ -139,9 +149,10 @@
               <svg><use href="#copy" /></svg></button
             ><span id="notice" role="status"></span>
           </div>
-          <a href="tel:+995555903073"
-            >+995 555 90 30 73<svg><use href="#arrow" /></svg
-          ></a>
+          <a class="whatsapp" href="https://wa.me/995555903073" aria-label="WhatsApp +995 555 90 30 73">
+            <svg aria-hidden="true"><use href="#chat" /></svg>
+            +995 555 90 30 73<svg aria-hidden="true"><use href="#arrow" /></svg>
+          </a>
         </div>
         <div class="end">
           <a class="brand" href="#top"

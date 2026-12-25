@@ -6,7 +6,7 @@ const copy = {
     about: 'ჩემ შესახებ',
     contact: 'კონტაქტი',
     reach: 'დამიკავშირდი',
-    call: 'დარეკვა',
+    chat: 'WhatsApp-ზე მოწერა',
     menu: 'მენიუ',
     language: 'ენის არჩევა',
     available: 'მზად ვარ ახალი პროექტებისთვის',
@@ -70,7 +70,7 @@ const copy = {
     about: 'About me',
     contact: 'Contact',
     reach: 'Get in touch',
-    call: 'Call',
+    chat: 'Chat on WhatsApp',
     menu: 'Menu',
     language: 'Choose language',
     available: 'Available for new projects',
@@ -134,7 +134,7 @@ const copy = {
     about: 'Обо мне',
     contact: 'Контакты',
     reach: 'Связаться',
-    call: 'Позвонить',
+    chat: 'Написать в WhatsApp',
     menu: 'Меню',
     language: 'Выбрать язык',
     available: 'Открыт для новых проектов',
@@ -232,7 +232,10 @@ function translate() {
   all('[data-t]').forEach((el) => (el.textContent = t[el.dataset.t]));
   $('#switch span').textContent = lang.toUpperCase();
   language.setAttribute('aria-label', t.language);
-  $('.call').setAttribute('aria-label', t.call + ' +995 555 90 30 73');
+  all('.whatsapp').forEach((link) => {
+    link.setAttribute('aria-label', t.chat + ' +995 555 90 30 73');
+    link.title = t.chat;
+  });
   burger.setAttribute('aria-label', t.menu);
   $('#copyEmail').setAttribute('aria-label', t.copy);
   $('#copyEmail').title = t.copy;
@@ -329,3 +332,18 @@ all('.orbit, .shape').forEach((item) => {
     item.append(ring);
   }
 });
+
+// Stagger both streams so the composition is already in motion on first paint.
+function addUpdraft(layer, count, edge) {
+  for (let i = 0; i < count; i++) {
+    const part = document.createElement('span');
+    const x = edge ? 1 + ((i * 7) % 10) / 4 : 3 + ((i * 13) % 21);
+    part.style[i % 2 ? 'left' : 'right'] = x + '%';
+    part.style.setProperty('--period', (edge ? 12 : 6) + ((i * 3) % 5) + 's');
+    part.style.setProperty('--phase', -((i * 0.618) % 1));
+    part.style.setProperty('--drift', (i % 2 ? -1 : 1) * (edge ? 0.65 : 3) + 'vw');
+    layer.append(part);
+  }
+}
+addUpdraft($('.edges'), 12, true);
+addUpdraft($('.fragments'), 18, false);

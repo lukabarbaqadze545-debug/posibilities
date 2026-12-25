@@ -791,7 +791,7 @@ footer h2 {
   .mobile-only {
     display: block;
   }
-  .call {
+  .whatsapp.mobile-only {
     display: grid;
     place-items: center;
     background: var(--ink);
@@ -1057,5 +1057,134 @@ footer h2 {
   }
   #track div + div {
     display: none;
+  }
+}
+
+.whatsapp.mobile-only svg {
+  width: 24px;
+  height: 24px;
+}
+.contacts .whatsapp svg:first-child {
+  width: 1.25em;
+  height: 1.25em;
+  color: #49dc80;
+}
+.contacts .whatsapp:hover {
+  color: #49dc80;
+}
+.updraft {
+  display: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .sculpture {
+    animation: levitate 5.8s ease-in-out infinite;
+  }
+  @keyframes levitate {
+    0%,
+    100% {
+      transform: translateY(1.5%);
+    }
+    50% {
+      transform: translateY(-2.2%);
+    }
+  }
+
+  .updraft {
+    display: block;
+    overflow: hidden;
+    pointer-events: none;
+    user-select: none;
+    inset: 0;
+    position: absolute;
+  }
+  .edges {
+    position: fixed;
+    z-index: 2;
+  }
+  .updraft span {
+    position: absolute;
+    bottom: 0;
+    height: 100%;
+    width: 0;
+    animation: ascend var(--period) linear infinite;
+    animation-delay: calc(var(--period) * var(--phase));
+  }
+  .updraft span::before {
+    position: absolute;
+    content: '';
+    width: clamp(3px, 0.38vw, 7px);
+    aspect-ratio: 1;
+    background: var(--orange);
+    top: 100%;
+  }
+  .updraft span:nth-child(3n)::before {
+    background: var(--ink);
+    aspect-ratio: 3;
+    width: clamp(8px, 1vw, 16px);
+  }
+  .updraft span:nth-child(4n + 1)::before {
+    background: transparent;
+    border: 1px solid var(--orange);
+    rotate: 45deg;
+    width: clamp(4px, 0.54vw, 10px);
+  }
+  .fragments {
+    bottom: -3%;
+    top: 33%;
+    --intensity: 0.88;
+  }
+  .fragments span:nth-child(5n)::before {
+    width: clamp(12px, 2vw, 28px);
+    aspect-ratio: 7;
+  }
+  @keyframes ascend {
+    0% {
+      opacity: 0;
+      transform: translate(0, 0);
+    }
+    17% {
+      opacity: var(--intensity, 0.58);
+    }
+    55% {
+      transform: translate(var(--drift), -55%);
+    }
+    72% {
+      opacity: var(--intensity, 0.58);
+    }
+    100% {
+      opacity: 0;
+      transform: translate(0, -100%);
+    }
+  }
+  @media (max-width: 760px) {
+    .edges span:nth-child(n + 9),
+    .fragments span:nth-child(n + 13) {
+      display: none;
+    }
+    .edges span::before {
+      width: 3px;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .block h2,
+    #steps article,
+    #about > div,
+    .service-grid,
+    footer h2 {
+      animation: lift-in linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+    @keyframes lift-in {
+      from {
+        opacity: 0.35;
+        translate: 0 28px;
+      }
+      to {
+        opacity: 1;
+        translate: 0 0;
+      }
+    }
   }
 }
