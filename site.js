@@ -3,7 +3,7 @@ const copy = {
     projects: 'პროექტები',
     selected: 'რჩეული პროექტები',
     total: 'პროექტი ჯამში',
-    title: 'OMNIA — ლუკა ბარბაქაძე | ვებსაიტები და ავტომატიზაცია ბიზნესისთვის',
+    title: 'OMNIA — ტექნოლოგიური და კომერციული პარტნიორი ბიზნესის ზრდისთვის',
     services: 'სერვისები',
     process: 'სამუშაო პროცესი',
     about: 'ჩემ შესახებ',
@@ -11,14 +11,43 @@ const copy = {
     chat: 'WhatsApp-ზე მოწერა',
     menu: 'მენიუ',
     language: 'ენის არჩევა',
-    available: 'მზად ვარ ახალი პროექტებისთვის',
+    available: 'ტექნოლოგიური და კომერციული პარტნიორი',
     first: 'ვიზიტიდან',
     second: 'გაყიდვამდე',
     intro:
-      'მე ვარ ლუკა ბარბაქაძე. ვქმნი საიტებსა და აპლიკაციებს, რომ მეტი ვიზიტორი გახდეს შენი კლიენტი და შეკვეთების დამუშავება ნაკლები დაგიჯდეს.',
+      'მე ვარ ლუკა ბარბაქაძე. ვქმნი ციფრულ პროდუქტებს და შენთან ერთად ვგეგმავ, როგორ გავზარდოთ გაყიდვები და შევამციროთ ხარჯები.',
     talk: 'განვიხილოთ შენი მიზანი',
     offer: 'როგორ დაგეხმარები',
     how: 'როგორ გავზომავთ შედეგს',
+    partnership: 'თანამშრომლობა',
+    formatTitle: 'თანამშრომლობის ფორმატები',
+    formats: [
+      {
+        heading: 'პროდუქტის შექმნა',
+        text: 'თუ უკვე იცი, რა გჭირდება, ვაზუსტებთ მოთხოვნებს და ვქმნი ვებსაიტს, აპლიკაციას ან ავტომატიზაციის სისტემას.',
+        terms: 'წინასწარ ვთანხმდებით ფიქსირებულ ფასზე, ვადებსა და ჩაბარების პირობებზე.',
+        action: 'პროექტის განხილვა',
+        message:
+          'გამარჯობა, ლუკა! ახალი პროექტის დაწყებას ვგეგმავ. მინდა, განვიხილოთ ჩემი იდეა, სამუშაოს მოცულობა და ბიუჯეტი.',
+      },
+      {
+        heading: 'გაყიდვების ზრდა',
+        text: 'თუ ბევრი ადამიანი ინტერესდება შენი პროდუქტით, მაგრამ ცოტა ყიდულობს, ვიკვლევ მიზეზებს. ერთად ვადგენთ კომერციულ გეგმას და ვცდით პირველ ცვლილებას.',
+        terms:
+          'ყოველი ეტაპისთვის განვსაზღვრავთ ბიუჯეტს და ვზომავთ შედეგს. მაგალითად, რამდენი გვიჯდება ერთი შეკვეთის მიღება?',
+        action: 'ზრდის დაგეგმვა',
+        message:
+          'გამარჯობა, ლუკა! მინდა, გავაანალიზოთ ჩემი ბიზნესის გაყიდვები და შევადგინოთ ზრდის გეგმა.',
+      },
+      {
+        heading: 'გრძელვადიანი პარტნიორობა',
+        text: 'შერჩეულ პროექტებში საკუთარ დროსა და რესურსს ვდებ. ერთად ვსწავლობთ მოთხოვნას, ვავითარებთ პროდუქტს და ვეძებთ შემოსავლის ახალ წყაროებს.',
+        terms: 'წინასწარ ვათანხმებთ მხარეების წვლილს, ვადასა და შედეგზე მიბმული ანაზღაურების წესს.',
+        action: 'პარტნიორობის განხილვა',
+        message:
+          'გამარჯობა, ლუკა! მაინტერესებს სტრატეგიული პარტნიორობა. მინდა გაგაცნო ჩემი ბიზნესი და განვიხილოთ, რა წვლილის შეტანა შეგვიძლია თითოეულს.',
+      },
+    ],
     strategy: {
       plan: 'შენთან ერთად შევადგენ კომერციულ გეგმას. გავწერთ მიზნებს, პრიორიტეტებს, ბიუჯეტსა და ვადებს. შედეგს შევაფასებთ გაყიდვების მოცულობით, ახალი კლიენტის მოზიდვის ხარჯითა და მოგებით.',
       stages: ['კვლევა', 'გეგმა', 'შეფასება'],
@@ -55,6 +84,10 @@ const copy = {
         '3D და ანიმაცია',
         'როცა ფოტოდან რთულია პროდუქტის ფუნქციის გაგება, ვქმნი 3D მოდელს ან მოკლე დემონსტრაციას. ვადარებთ, რამდენი მნახველი გადადის პროდუქტის ნახვიდან შეკვეთაზე.',
       ],
+      [
+        'მედიაპლატფორმები და ციფრული ეკოსისტემები',
+        'ვქმნი საინფორმაციო პორტალებს, სადაც რედაქცია ერთი პანელიდან მართავს სტატიებს, ვიდეოარქივსა და სარეკლამო სივრცეებს. ჯერ ერთ არხზე ვამოწმებ, როგორ შეიძლება მასალის ავტომატურად მიღება და გავრცელება. შემდეგ ვაკავშირებ სხვა არხებს მათი ტექნიკური შესაძლებლობებისა და ნებართვების გათვალისწინებით.',
+      ],
     ],
     steps: [
       [
@@ -85,7 +118,7 @@ const copy = {
     projects: 'Projects',
     selected: 'Selected work',
     total: 'projects in total',
-    title: 'OMNIA — Luka Barbakadze | Websites and business automation',
+    title: 'OMNIA — Technology and commercial partner for business growth',
     services: 'Services',
     process: 'Process',
     about: 'About me',
@@ -93,14 +126,43 @@ const copy = {
     chat: 'Chat on WhatsApp',
     menu: 'Menu',
     language: 'Choose language',
-    available: 'Available for new projects',
+    available: 'Technology and commercial partner',
     first: 'From click',
     second: 'to sale',
     intro:
-      'I’m Luka Barbakadze. I build websites and apps that make it easier for visitors to buy and less expensive for you to process each order.',
+      'I’m Luka Barbakadze. I build digital products and work with you to grow sales and reduce costs.',
     talk: 'Let’s talk about your goals',
     offer: 'How I can help',
     how: 'How we measure results',
+    partnership: 'Work together',
+    formatTitle: 'Ways to work together',
+    formats: [
+      {
+        heading: 'Build a product',
+        text: 'If you already know what you need, we define the scope and I build your website, app or automation system.',
+        terms: 'We agree on a fixed price, timeline and acceptance criteria before work begins.',
+        action: 'Discuss a project',
+        message:
+          'Hi Luka! I’m interested in the Project format. Can we discuss my idea, scope and budget?',
+      },
+      {
+        heading: 'Grow sales',
+        text: 'If people show interest but few buy, I investigate why. We build a sales plan and test the first change with real customers.',
+        terms: 'Each stage has a budget and a metric we choose together, such as cost per order.',
+        action: 'Plan for growth',
+        message:
+          'Hi Luka! I’m interested in the Growth format. I’d like to review my sales and develop a growth plan.',
+      },
+      {
+        heading: 'Build a long-term partnership',
+        text: 'I invest time and resources in selected projects. We test demand, develop the product and explore new sources of revenue together.',
+        terms:
+          'We agree upfront on each partner’s contribution, the duration and how compensation depends on results.',
+        action: 'Discuss a partnership',
+        message:
+          'Hi Luka! I’d like to introduce my business and discuss a strategic partnership, including what each of us could contribute.',
+      },
+    ],
     strategy: {
       plan: 'We build a commercial plan with a sales target, priorities, a budget and a timeline. We measure progress by tracking sales volume, customer acquisition cost and profit.',
       stages: ['Research', 'Plan', 'Review'],
@@ -137,6 +199,10 @@ const copy = {
         '3D & motion',
         'When a photo doesn’t explain how your product works, I build a 3D model or a short demo. We compare the share of product viewers who place an order.',
       ],
+      [
+        'Media platforms and digital ecosystems',
+        'I build portals where editorial teams manage stories, video archives and ad placements from one dashboard. I test automated imports and publishing on one channel first, then connect others based on their technical capabilities and permissions.',
+      ],
     ],
     steps: [
       [
@@ -167,7 +233,7 @@ const copy = {
     projects: 'Проекты',
     selected: 'Избранные проекты',
     total: 'проектов всего',
-    title: 'OMNIA — Лука Барбакадзе | Сайты и автоматизация для бизнеса',
+    title: 'OMNIA — Технологический и коммерческий партнёр для роста бизнеса',
     services: 'Услуги',
     process: 'Этапы работы',
     about: 'Обо мне',
@@ -175,14 +241,44 @@ const copy = {
     chat: 'Написать в WhatsApp',
     menu: 'Меню',
     language: 'Выбрать язык',
-    available: 'Открыт для новых проектов',
+    available: 'Технологический и коммерческий партнёр',
     first: 'От клика',
     second: 'до продажи',
     intro:
-      'Я Лука Барбакадзе. Делаю сайты и приложения, чтобы посетителям было проще купить, а вам дешевле обрабатывать заказы.',
+      'Я Лука Барбакадзе. Создаю цифровые продукты и вместе с вами планирую, как увеличить продажи и снизить затраты.',
     talk: 'Обсудим вашу цель',
     offer: 'Чем я могу помочь',
     how: 'Как измерим результат',
+    partnership: 'Сотрудничество',
+    formatTitle: 'Форматы сотрудничества',
+    formats: [
+      {
+        heading: 'Создание продукта',
+        text: 'Если вы уже знаете, что вам нужно, мы уточняем требования, и я создаю сайт, приложение или систему автоматизации.',
+        terms: 'До начала работы согласуем фиксированную цену, сроки и условия приёмки.',
+        action: 'Обсудить проект',
+        message:
+          'Здравствуйте, Лука! Меня интересует формат Project. Хочу обсудить идею, объём работы и бюджет.',
+      },
+      {
+        heading: 'Рост продаж',
+        text: 'Если интерес к продукту есть, а покупок мало, я выясняю причины. Мы составляем план продаж и проверяем первое изменение с реальными клиентами.',
+        terms:
+          'Для каждого этапа определяем бюджет и показатель результата, например стоимость привлечения заказа.',
+        action: 'Обсудить план роста',
+        message:
+          'Здравствуйте, Лука! Меня интересует формат Growth. Хочу проанализировать продажи и составить план роста.',
+      },
+      {
+        heading: 'Долгосрочное партнёрство',
+        text: 'В отдельные проекты я вкладываю своё время и ресурсы. Вместе мы проверяем спрос, развиваем продукт и ищем новые источники дохода.',
+        terms:
+          'Заранее согласуем вклад сторон, срок сотрудничества и то, как вознаграждение будет зависеть от результата.',
+        action: 'Обсудить партнёрство',
+        message:
+          'Здравствуйте, Лука! Хочу представить свой бизнес и обсудить стратегическое партнёрство и возможный вклад каждой из сторон.',
+      },
+    ],
     strategy: {
       plan: 'Вместе составим коммерческий план. Определим цель по продажам, приоритетные действия, бюджет и сроки. Результат оценим по объёму продаж, стоимости привлечения клиента и прибыли.',
       stages: ['Анализ', 'План', 'Оценка'],
@@ -218,6 +314,10 @@ const copy = {
       [
         '3D и анимация',
         'Если по фото трудно понять, как работает товар, создаю 3D-модель или короткую демонстрацию. Сравниваем долю посетителей, перешедших от просмотра к заказу.',
+      ],
+      [
+        'Медиаплатформы и цифровые экосистемы',
+        'Создаю порталы, где редакция управляет публикациями, видеоархивом и рекламными местами из одной панели. Сначала проверяю автоматический импорт и публикацию на одном канале. Затем подключаю остальные с учётом технических возможностей и разрешений.',
       ],
     ],
     steps: [
@@ -278,6 +378,18 @@ function selectService(index) {
   all('.visual').forEach((picture, i) => picture.classList.toggle('active', i === selected));
 }
 
+function updateFormats(formats) {
+  all('.format').forEach((card, index) => {
+    const { heading, text, terms, action, message } = formats[index];
+    card.querySelector('h3').textContent = heading;
+    card.querySelector('p').textContent = text;
+    card.querySelector('.terms').textContent = terms;
+    const chat = card.querySelector('a');
+    chat.querySelector('span').textContent = action;
+    chat.href = 'https://wa.me/995555903073?text=' + encodeURIComponent(message);
+  });
+}
+
 function translate() {
   const t = copy[lang];
   document.documentElement.lang = lang;
@@ -295,6 +407,7 @@ function translate() {
   $('#copyEmail').title = t.copy;
   $('#notice').textContent = '';
   all('#languages button').forEach((b) => b.setAttribute('aria-pressed', b.lang === lang));
+  updateFormats(t.formats);
   renderProjects(lang);
   growthCalculator.translate(lang);
   const strategy = t.strategy;
