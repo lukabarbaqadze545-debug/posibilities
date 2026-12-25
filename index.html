@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ka">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="#f8f8f5" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>OMNIA — ლუკა ბარბაქაძე | ციფრული პროდუქტები</title>
+    <meta
+      name="description"
+      content="ბრენდინგი, ვებდიზაინი, ვებსაიტებისა და აპლიკაციების შექმნა, ხელოვნური ინტელექტი და ავტომატიზაცია."
+    />
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" href="assets/fonts/georgian.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="site.js"></script>
+  </head>
+  <body id="top">
+    <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 20 20 4M4 4h16v16" /></symbol>
+      <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v20M4 14l8 8 8-8" /></symbol>
+      <symbol id="globe" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="10.5" />
+        <ellipse cx="12" cy="12" rx="4.6" ry="10.5" />
+        <path d="M2 12h20" />
+      </symbol>
+      <symbol id="star" viewBox="0 0 24 24">
+        <path d="M12 0v24M0 12h24M3.5 3.5l17 17m0-17-17 17" />
+      </symbol>
+      <symbol id="copy" viewBox="0 0 24 24">
+        <rect x="8" y="8" width="13" height="13" rx="2" />
+        <path d="M4 16H3V5q0-2 2-2h11v1" />
+      </symbol>
+    </svg>
+    <header class="wrap">
+      <a class="brand" href="#top"><img src="assets/mark.svg" alt="" width="42" height="42" />OMNIA</a>
+      <nav id="nav">
+        <a href="#services" data-t="services"></a>
+        <a href="#process" data-t="process"></a>
+        <a href="#about" data-t="about"></a>
+        <a class="mobile-only" href="#contact" data-t="contact"></a>
+      </nav>
+      <div class="actions">
+        <div class="language">
+          <button id="switch" aria-controls="languages" aria-expanded="false">
+            <svg><use href="#globe" /></svg><span>KA</span
+            ><svg class="chevron" viewBox="0 0 14 8"><path d="m1 1 6 6 6-6" /></svg>
+          </button>
+          <div id="languages" hidden>
+            <button lang="ka">ქართული</button>
+            <button lang="en">English</button>
+            <button lang="ru">Русский</button>
+          </div>
+        </div>
+        <a class="pill small" href="#contact"
+          ><span data-t="contact"></span><svg><use href="#arrow" /></svg
+        ></a>
+        <a class="call mobile-only" href="tel:+995555903073">
+          <svg aria-hidden="true" viewBox="0 0 24 24" stroke-linejoin="round">
+            <path
+              d="M6.5 2.5h-2A2 2 0 0 0 2.5 5C3.8 14.2 9.8 20.2 19 21.5a2 2 0 0 0 2.5-2v-3a2 2 0 0 0-1.7-2l-3.3-.8a2 2 0 0 0-2 .6L13 16A16 16 0 0 1 8 11l1.7-1.5a2 2 0 0 0 .6-2L9.5 4a2 2 0 0 0-2-1.5Z"
+            />
+          </svg>
+        </a>
+        <button id="hamburger" aria-expanded="false" aria-controls="nav"></button>
+      </div>
+    </header>
+    <main>
+      <section class="hero wrap">
+        <div class="intro">
+          <div class="available" data-t="available"></div>
+          <h1><span data-t="first"></span><br /><span data-t="second"></span><em>.</em></h1>
+          <p data-t="intro"></p>
+          <div class="links">
+            <a href="#contact" class="pill"
+              ><span class="wide-only" data-t="talk"></span
+              ><span class="mobile-only" data-t="reach"></span><svg><use href="#arrow" /></svg
+            ></a>
+            <a href="#services" class="more"
+              ><span data-t="services"></span><svg><use href="#down" /></svg
+            ></a>
+          </div>
+        </div>
+        <div class="art" aria-hidden="true">
+          <div class="sculpture">
+            <picture>
+              <source media="(max-width: 760px)" srcset="assets/david-mobile.webp" />
+              <img src="assets/david.webp" fetchpriority="high" width="1254" height="1254" alt="" />
+            </picture>
+            <i></i><i></i><i></i>
+          </div>
+          <b></b><b></b><b></b><b></b>
+        </div>
+      </section>
+      <div class="strip" aria-hidden="true"><div id="track"></div></div>
+      <section class="wrap block" id="services">
+        <h2 data-t="offer"></h2>
+        <div class="service-grid">
+          <div class="showcase" aria-hidden="true">
+            <div class="visual web">
+              <strong>Forma<span>®</span></strong
+              ><small>ARCHITECTURE STUDIO</small>
+            </div>
+            <div class="visual apps">
+              <div class="phone">
+                <small>WAVE / 01</small><strong>Focus</strong>
+                <div class="record"></div>
+                ❙❙
+              </div>
+            </div>
+            <div class="visual design"><strong>Sonor</strong><small>AUDIO SYSTEMS</small></div>
+            <div class="visual brand-art">
+              <img src="assets/mark.svg" alt="" /><strong>OMNIA</strong>
+            </div>
+            <div class="visual auto"><div class="orbit"></div></div>
+            <div class="visual motion"><div class="shape"></div></div>
+          </div>
+          <div id="list"></div>
+        </div>
+      </section>
+      <section id="process" class="wrap block">
+        <h2 data-t="how"></h2>
+        <div id="steps"></div>
+      </section>
+      <section id="about" class="wrap block">
+        <h2 data-t="about"></h2>
+        <div>
+          <h3 data-t="name"></h3>
+          <p data-t="bio"></p>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="wrap">
+        <h2><span data-t="talk"></span><em>.</em></h2>
+        <div class="contacts">
+          <div>
+            <a href="mailto:lukabarbaqadze545@gmail.com">lukabarbaqadze545@gmail.com</a
+            ><button id="copyEmail">
+              <svg><use href="#copy" /></svg></button
+            ><span id="notice" role="status"></span>
+          </div>
+          <a href="tel:+995555903073"
+            >+995 555 90 30 73<svg><use href="#arrow" /></svg
+          ></a>
+        </div>
+        <div class="end">
+          <a class="brand" href="#top"
+            ><img src="assets/mark.svg" alt="" width="42" height="42" />OMNIA</a
+          ><a class="more" href="#top"
+            ><span data-t="top"></span><svg><use href="#down" /></svg
+          ></a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
