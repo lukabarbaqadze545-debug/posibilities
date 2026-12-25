@@ -449,6 +449,81 @@ h2 {
   font-size: 2cqw;
   margin-top: 1em;
 }
+.strategy {
+  background: radial-gradient(ellipse at 50% 55%, #31302e, #181817 75%);
+  align-items: center;
+  color: var(--paper);
+  padding: 4%;
+  gap: 6cqw;
+}
+.strategy-art {
+  width: 95%;
+  height: auto;
+  max-height: 75%;
+  stroke: none;
+}
+.strategy-stages {
+  display: flex;
+  align-items: center;
+  gap: 3cqw;
+  font-size: clamp(12px, 3.5cqw, 23px);
+  letter-spacing: -0.025em;
+}
+.strategy-stages span + span::before {
+  content: '→';
+  margin-right: 3cqw;
+  color: #ff7337;
+}
+.strategy.active .trajectory {
+  animation: climb 4s ease-in-out infinite;
+}
+@keyframes climb {
+  50% {
+    transform: translate(6px, -8px);
+  }
+}
+.service button span {
+  padding-right: 12px;
+  text-wrap: balance;
+}
+.plan-summary {
+  display: block;
+  margin-top: 12px;
+}
+.plan-chat {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: 18px;
+  padding: 11px 18px;
+  min-height: 46px;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 550;
+  background: var(--ink);
+  color: white;
+  border-radius: 30px;
+}
+.plan-chat svg {
+  width: 20px;
+  height: 20px;
+}
+.plan-chat:hover {
+  background: #373733;
+}
+@media (max-width: 760px) {
+  .strategy {
+    gap: 2cqw;
+    padding: 3%;
+  }
+  .strategy-stages {
+    font-size: clamp(12px, 3.7cqw, 18px);
+  }
+  .service:first-child p {
+    margin-left: 0;
+  }
+}
 .web {
   background-image: url(assets/forma.webp);
   justify-content: flex-start;

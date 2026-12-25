@@ -19,7 +19,18 @@ const copy = {
     talk: 'განვიხილოთ შენი მიზანი',
     offer: 'როგორ დაგეხმარები',
     how: 'როგორ გავზომავთ შედეგს',
+    strategy: {
+      plan: 'შენთან ერთად შევადგენ კომერციულ გეგმას. გავწერთ მიზნებს, პრიორიტეტებს, ბიუჯეტსა და ვადებს. შედეგს შევაფასებთ გაყიდვების მოცულობით, ახალი კლიენტის მოზიდვის ხარჯითა და მოგებით.',
+      stages: ['კვლევა', 'გეგმა', 'შეფასება'],
+      action: 'განვიხილოთ ჩემი ბიზნესი',
+      message:
+        'გამარჯობა, ლუკა! მაინტერესებს ჩემი კომპანიის საქმიანობის ანალიზი და გაყიდვების ზრდის გეგმის შედგენა. რა ინფორმაცია დაგჭირდება დასაწყებად?',
+    },
     areas: [
+      [
+        'კომერციული სტრატეგია და გაყიდვების ზრდა',
+        'პირადად შევისწავლი შენი კომპანიის საქმიანობას, კლიენტების საჭიროებებსა და კონკურენტების შეთავაზებებს. გავაანალიზებ გაყიდვებს, რომ გავარკვიოთ, სად კარგავ კლიენტებს და რომელ არხს მოაქვს მეტი მოგება.',
+      ],
       [
         'ვებდეველოპმენტი',
         'თუ ბევრი სტუმარი პროდუქტის გვერდს შეკვეთის გარეშე ტოვებს, ვამარტივებ ფასის, მიწოდების პირობებისა და გადახდის გზის პოვნას. ვაკვირდებით, რამდენი ვიზიტორი ასრულებს შეკვეთას.',
@@ -90,7 +101,18 @@ const copy = {
     talk: 'Let’s talk about your goals',
     offer: 'How I can help',
     how: 'How we measure results',
+    strategy: {
+      plan: 'We build a commercial plan with a sales target, priorities, a budget and a timeline. We measure progress by tracking sales volume, customer acquisition cost and profit.',
+      stages: ['Research', 'Plan', 'Review'],
+      action: 'Discuss my business',
+      message:
+        'Hi Luka! I’d like to review my business and build a plan to grow sales. What information would you need to get started?',
+    },
     areas: [
+      [
+        'Commercial strategy and sales growth',
+        'I personally research your business, your customers and what competitors offer. Together we use sales data to see where potential customers drop off and which channels bring in the most profit.',
+      ],
       [
         'Web development',
         'If visitors leave a product page without ordering, I make pricing, delivery and checkout easier to find. We track the share of visitors who complete an order.',
@@ -161,7 +183,18 @@ const copy = {
     talk: 'Обсудим вашу цель',
     offer: 'Чем я могу помочь',
     how: 'Как измерим результат',
+    strategy: {
+      plan: 'Вместе составим коммерческий план. Определим цель по продажам, приоритетные действия, бюджет и сроки. Результат оценим по объёму продаж, стоимости привлечения клиента и прибыли.',
+      stages: ['Анализ', 'План', 'Оценка'],
+      action: 'Обсудить мой бизнес',
+      message:
+        'Здравствуйте, Лука! Хочу проанализировать свой бизнес и составить план роста продаж. Какие данные нужны для начала?',
+    },
     areas: [
+      [
+        'Коммерческая стратегия и рост продаж',
+        'Я лично изучу ваш бизнес, ваших клиентов и предложения конкурентов. По данным о продажах мы определим, на каком этапе уходят потенциальные покупатели и какие каналы приносят больше прибыли.',
+      ],
       [
         'Веб-разработка',
         'Если посетители уходят со страницы товара без покупки, упрощаю поиск цены, условий доставки и переход к оплате. Измеряем долю посетителей, оформивших заказ.',
@@ -264,6 +297,14 @@ function translate() {
   all('#languages button').forEach((b) => b.setAttribute('aria-pressed', b.lang === lang));
   renderProjects(lang);
   growthCalculator.translate(lang);
+  const strategy = t.strategy;
+  const inquiry = 'https://wa.me/995555903073?text=' + encodeURIComponent(strategy.message);
+  const plan = `<span class="plan-summary">${strategy.plan}</span>
+    <a class="plan-chat" href="${inquiry}" target="_blank" rel="noopener noreferrer">
+      <svg aria-hidden="true"><use href="#chat"/></svg>${strategy.action}
+    </a>`;
+  const stages = showcase.querySelectorAll('.strategy-stages span');
+  stages.forEach((stage, i) => (stage.textContent = strategy.stages[i]));
   const labels = t.areas
     .map(([title]) => `<span><svg><use href="#star"/></svg>${title}</span>`)
     .join('');
@@ -272,8 +313,8 @@ function translate() {
     .map(
       ([title, desc], i) => `
     <div class="service">
-      <button aria-controls="service${i}"><small>0${i + 1}</small>${title}<i></i></button>
-      <p id="service${i}">${desc}</p>
+      <button aria-controls="service${i}"><small>0${i + 1}</small><span>${title}</span><i></i></button>
+      <p id="service${i}">${desc}${i === 0 ? plan : ''}</p>
     </div>`,
     )
     .join('');
