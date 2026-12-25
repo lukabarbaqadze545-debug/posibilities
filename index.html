@@ -4,15 +4,16 @@
     <meta charset="utf-8" />
     <meta name="theme-color" content="#f8f8f5" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>OMNIA — ლუკა ბარბაქაძე | ციფრული პროდუქტები</title>
+    <title>OMNIA — ლუკა ბარბაქაძე | ვებსაიტები და ავტომატიზაცია ბიზნესისთვის</title>
     <meta
       name="description"
-      content="ბრენდინგი, ვებდიზაინი, ვებსაიტებისა და აპლიკაციების შექმნა, ხელოვნური ინტელექტი და ავტომატიზაცია."
+      content="ვებსაიტები, აპლიკაციები და ავტომატიზაცია ბიზნესისთვის. გამოთვალე, რამდენი დამატებითი შეკვეთა დაფარავს პროექტის ხარჯს."
     />
     <link rel="icon" href="assets/mark.svg" />
     <link rel="preload" href="assets/fonts/georgian.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="style.css" />
     <script defer src="projects.js"></script>
+    <script defer src="growth.js"></script>
     <script defer src="site.js"></script>
   </head>
   <body id="top">
@@ -45,7 +46,8 @@
       <nav id="nav">
         <a href="#projects" data-t="projects"></a>
         <a href="#services" data-t="services"></a>
-        <a href="#process" data-t="process"></a>
+        <a href="#growth" data-t="shortCalc"></a>
+        <a class="mobile-only" href="#process" data-t="process"></a>
         <a href="#about" data-t="about"></a>
         <a class="mobile-only" href="#contact" data-t="contact"></a>
       </nav>
@@ -82,9 +84,9 @@
           <h1><span data-t="first"></span><br /><span data-t="second"></span><em>.</em></h1>
           <p data-t="intro"></p>
           <div class="links">
-            <a href="#contact" class="pill"
-              ><span class="wide-only" data-t="talk"></span
-              ><span class="mobile-only" data-t="reach"></span><svg><use href="#arrow" /></svg
+            <a href="#growth" class="pill"
+              ><span class="wide-only" data-t="calculate"></span
+              ><span class="mobile-only" data-t="shortCalc"></span><svg><use href="#arrow" /></svg
             ></a>
             <a href="#projects" class="more"
               ><span data-t="projects"></span><svg><use href="#down" /></svg
@@ -104,6 +106,106 @@
         </div>
       </section>
       <div class="strip" aria-hidden="true"><div id="track"></div></div>
+      <section class="block wrap" id="growth" aria-labelledby="growth-title">
+        <h2 id="growth-title" data-calc="heading"></h2>
+        <p class="growth-intro" data-calc="intro"></p>
+        <div class="calculator">
+          <div class="inputs">
+            <div class="goals" role="group">
+              <button data-calc="sales" aria-pressed="true"></button>
+              <button data-calc="costs" aria-pressed="false"></button>
+            </div>
+            <p class="idea"></p>
+            <div class="fields">
+              <label>
+                <span data-calc="initial"></span>
+                <input id="investment" type="text" inputmode="decimal" value="3000" maxlength="14" />
+              </label>
+              <label>
+                <span data-calc="monthly"></span>
+                <input id="running" type="text" inputmode="decimal" value="100" maxlength="14" />
+              </label>
+              <label>
+                <span data-calc="orders"></span>
+                <input id="orders" type="text" inputmode="numeric" value="8" maxlength="10" />
+              </label>
+              <label>
+                <span data-calc="margin"></span>
+                <input id="contribution" type="text" inputmode="decimal" value="75" maxlength="14" />
+              </label>
+              <label hidden>
+                <span data-calc="saving"></span>
+                <input id="saving" type="text" inputmode="decimal" value="400" maxlength="14" />
+              </label>
+            </div>
+            <p class="input-tip" id="input-tip"></p>
+            <div class="calc-actions">
+              <a class="jump-result" href="#result"
+                ><span data-calc="jump"></span><svg><use href="#down" /></svg
+              ></a>
+              <button class="restore" data-calc="restore"></button>
+            </div>
+          </div>
+          <div class="projection" id="result" tabindex="-1">
+            <div aria-live="polite" aria-atomic="true">
+              <p class="calc-error" id="calc-error" hidden></p>
+              <div id="output">
+                <div class="result-label" data-calc="payback"></div>
+                <strong id="period"></strong>
+                <div class="chart" aria-hidden="true">
+                  <svg viewBox="0 0 400 100" preserveAspectRatio="none">
+                    <defs>
+                      <linearGradient id="shade" x1="0" y1="0" x2="0" y2="1">
+                        <stop stop-color="#ff661e" stop-opacity=".32" />
+                        <stop offset="1" stop-color="#ff661e" stop-opacity="0" />
+                      </linearGradient>
+                    </defs>
+                    <path class="area" fill="url(#shade)" stroke="none" />
+                    <path class="zero" stroke="#b6b6aa" stroke-dasharray="4 5" stroke-width="1" />
+                    <path
+                      class="trend"
+                      stroke="#ff692d"
+                      stroke-width="3"
+                      vector-effect="non-scaling-stroke"
+                    />
+                  </svg>
+                  <span class="zero-label">0 ₾</span>
+                  <i class="crossing"></i>
+                </div>
+                <div class="axis"><span data-calc="start"></span><span data-calc="end"></span></div>
+                <dl>
+                  <div>
+                    <dt data-calc="net"></dt>
+                    <dd id="net"></dd>
+                  </div>
+                  <div>
+                    <dt data-calc="year"></dt>
+                    <dd id="annual"></dd>
+                  </div>
+                  <div>
+                    <dt data-calc="roi"></dt>
+                    <dd id="roi"></dd>
+                  </div>
+                </dl>
+                <p id="threshold"></p>
+              </div>
+            </div>
+            <a
+              class="growth-chat"
+              href="https://wa.me/995555903073"
+              target="_blank"
+              rel="noopener noreferrer"
+              ><svg aria-hidden="true"><use href="#chat" /></svg><span data-calc="discuss"></span
+              ><svg aria-hidden="true"><use href="#arrow" /></svg
+            ></a>
+          </div>
+        </div>
+        <details class="method">
+          <summary data-calc="method"></summary>
+          <p data-calc="formula"></p>
+          <p data-calc="privacy"></p>
+        </details>
+      </section>
       <section class="wrap block" id="projects" aria-labelledby="work-title">
         <div class="work-heading">
           <h2 id="work-title" data-t="selected"></h2>
@@ -161,6 +263,7 @@
     <footer id="contact">
       <div class="wrap">
         <h2><span data-t="talk"></span><em>.</em></h2>
+        <p class="invitation" data-t="invite"></p>
         <div class="contacts">
           <div>
             <a href="mailto:lukabarbaqadze545@gmail.com">lukabarbaqadze545@gmail.com</a

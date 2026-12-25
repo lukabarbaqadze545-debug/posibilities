@@ -1501,3 +1501,309 @@ html:has(#project[open]) {
     font-size: 13px;
   }
 }
+
+/* Business case calculator */
+#growth-title::after {
+  content: none;
+}
+.growth-intro {
+  margin: 18px 0 40px;
+  max-width: 68ch;
+}
+.calculator {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 6%;
+  align-items: start;
+}
+.goals {
+  display: flex;
+  padding: 5px;
+  background: #eaeae5;
+  border-radius: 50px;
+}
+.goals button {
+  flex: 1;
+  border-radius: 40px;
+  min-height: 46px;
+  font-size: 15px;
+  font-weight: 580;
+  line-height: 1.35;
+}
+.goals [aria-pressed='true'] {
+  background: var(--ink);
+  color: white;
+}
+.idea {
+  margin: 22px 0 0;
+  line-height: 1.65;
+}
+.fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px 18px;
+  margin: 20px 0 16px;
+  align-items: end;
+}
+.fields label {
+  font-size: 14px;
+  line-height: 1.45;
+}
+.fields input {
+  display: block;
+  margin-top: 8px;
+  width: 100%;
+  border-radius: 12px;
+  border: 1px solid #c9c9c3;
+  background: #fff;
+  padding: 13px 15px;
+  color: var(--ink);
+  font:
+    590 22px/1.2 Inter,
+    sans-serif;
+  letter-spacing: -0.035em;
+  font-variant-numeric: tabular-nums;
+}
+.fields input:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 0;
+}
+.fields input[aria-invalid='true'] {
+  border-color: #bd3015;
+  background: #fff3ed;
+}
+.fields label:last-child {
+  grid-column: 1/-1;
+}
+.inputs .input-tip,
+.method p {
+  font-size: 14px;
+  line-height: 1.65;
+}
+.restore {
+  min-height: 46px;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.restore:hover {
+  color: #a93400;
+}
+.projection {
+  padding: clamp(24px, 2.8vw, 48px);
+  border-radius: 20px;
+  color: #fff;
+  background: #171715;
+  --accent: #ff7136;
+  font-variant-numeric: tabular-nums;
+}
+.result-label,
+.projection dt {
+  color: #d1d1cb;
+  font-size: 15px;
+}
+#period {
+  display: block;
+  font-size: clamp(40px, 4.1vw, 70px);
+  font-weight: 650;
+  line-height: 1.25;
+  letter-spacing: -0.05em;
+  color: var(--accent);
+  margin-top: 5px;
+}
+#period.long {
+  font-size: clamp(28px, 2.6vw, 46px);
+}
+.chart {
+  position: relative;
+  margin: 22px 5px 4px 38px;
+  height: clamp(80px, 8vw, 138px);
+  background: repeating-linear-gradient(to right, #ffffff15 0 1px, transparent 1px calc(100% / 12));
+  border-right: 1px solid #ffffff15;
+}
+.chart svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+.zero-label,
+.crossing {
+  position: absolute;
+  transform: translateY(-50%);
+}
+.zero-label {
+  right: calc(100% + 9px);
+  white-space: nowrap;
+  color: #e6e6dd;
+  font-size: 12px;
+}
+.crossing {
+  width: 11px;
+  height: 11px;
+  margin-left: -5.5px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 0 0 5px #ff621943;
+}
+.axis,
+.projection dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+.axis {
+  color: #c4c4bb;
+  font-size: 12px;
+  margin-left: 38px;
+}
+.projection dl {
+  margin: 18px 0 12px;
+}
+.projection dl > div {
+  padding: 10px 0;
+  border-bottom: 1px solid #ffffff24;
+  align-items: center;
+}
+.projection dd {
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 24px);
+  font-weight: 570;
+  text-align: right;
+  overflow-wrap: anywhere;
+}
+.projection p {
+  font-size: 15px;
+  line-height: 1.55;
+  color: white;
+}
+.projection .calc-error {
+  color: #ffb899;
+}
+.growth-chat {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+  padding: 14px 15px;
+  border-radius: 50px;
+  margin-top: 22px;
+  font-size: 15px;
+  background: #fff;
+  color: var(--ink);
+  text-align: center;
+}
+.growth-chat svg:first-child {
+  width: 22px;
+  height: 22px;
+}
+.growth-chat:hover {
+  background: #ffe2d3;
+}
+.method {
+  margin-top: 24px;
+  max-width: 78ch;
+}
+.method summary {
+  cursor: pointer;
+  font-size: 15px;
+  padding: 12px 0;
+  width: fit-content;
+}
+.method p + p {
+  margin-top: 10px;
+}
+.invitation {
+  margin-top: 24px;
+  font-size: clamp(16px, 1.4vw, 22px);
+  color: #d3d3cd;
+  max-width: 58ch;
+}
+@media (max-width: 980px) {
+  .calculator {
+    gap: 4%;
+  }
+  .growth-chat,
+  .goals button {
+    font-size: 14px;
+  }
+  .fields {
+    gap: 12px;
+  }
+  .fields input {
+    font-size: 19px;
+    padding: 13px 11px;
+  }
+  .projection dt,
+  .projection p,
+  .result-label {
+    font-size: 14px;
+  }
+}
+@media (max-width: 760px) {
+  .calculator {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 14px;
+  }
+  .growth-intro {
+    margin: 12px 0 22px;
+  }
+  .goals button {
+    font-size: clamp(12px, 3.65vw, 15px);
+  }
+  .fields label {
+    font-size: 13px;
+  }
+  .fields {
+    margin: 16px 0 12px;
+  }
+  .projection {
+    padding: 22px 18px;
+    border-radius: 16px;
+  }
+  .idea {
+    margin-top: 16px;
+  }
+  .method {
+    margin-top: 10px;
+  }
+  .growth-chat {
+    gap: 8px;
+    font-size: 14px;
+    padding-inline: 9px;
+  }
+  .projection dl > div {
+    flex-wrap: wrap;
+    gap: 4px 12px;
+  }
+  .projection dd {
+    margin-left: auto;
+  }
+}
+.jump-result {
+  display: none;
+}
+@media (max-width: 760px) {
+  .calc-actions {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 14px;
+  }
+  .jump-result {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: var(--ink);
+    color: white;
+    min-height: 46px;
+    border-radius: 26px;
+    padding: 0 16px;
+    font-size: 14px;
+  }
+  .restore {
+    font-size: 13px;
+  }
+}
